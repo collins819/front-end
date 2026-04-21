@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniClubs — Student Clubs & Societies Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+            <circle cx="16" cy="16" r="14" fill="#6C63FF"/>
+            <path d="M10 20 L16 10 L22 20" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 17 H20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="24" r="2" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <span class="nav-title">UniClubs</span>
+          <span class="nav-sub">Student Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#home"  class="nav-link active" onclick="scrollSection('home')">Home</a>
+        <a href="#clubs" class="nav-link"         onclick="scrollSection('clubs')">Clubs</a>
+        <a href="#about" class="nav-link"         onclick="scrollSection('about')">About</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-joined-count" id="nav-joined">
+          <svg viewBox="0 0 20 20" fill="none" width="15" height="15">
+            <path d="M10 2a5 5 0 110 10A5 5 0 0110 2zM3 18a7 7 0 0114 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="joined-count-label">0 Joined</span>
+        </div>
+        <button class="btn-nav" onclick="openRegisterModal()">Register</button>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home"  onclick="scrollSection('home');  toggleMobileNav()">Home</a>
+      <a href="#clubs" onclick="scrollSection('clubs'); toggleMobileNav()">Clubs</a>
+      <a href="#about" onclick="scrollSection('about'); toggleMobileNav()">About</a>
+      <button onclick="openRegisterModal(); toggleMobileNav()">Register</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-pill">🎓 Academic Year 2024 / 2025</div>
+        <h1 class="hero-title">
+          Find Your <span class="grad-text">Tribe.</span><br/>
+          Join a Club Today.
+        </h1>
+        <p class="hero-desc">
+          Explore <strong>12 vibrant clubs and societies</strong> at our university.
+          Connect with like-minded students, build skills, and make memories that last a lifetime.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="scrollSection('clubs')">Browse Clubs ↓</button>
+          <button class="btn-ghost" onclick="openRegisterModal()">Quick Register</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <span class="hstat-val" id="total-members-display">1,847</span>
+            <span class="hstat-label">Total Members</span>
+          </div>
+          <div class="hstat-div"></div>
+          <div class="hstat">
+            <span class="hstat-val">12</span>
+            <span class="hstat-label">Active Clubs</span>
+          </div>
+          <div class="hstat-div"></div>
+          <div class="hstat">
+            <span class="hstat-val">7</span>
+            <span class="hstat-label">Categories</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-cards">
+          <div class="fc fc-1">💻 Coding Club</div>
+          <div class="fc fc-2">📸 Photography</div>
+          <div class="fc fc-3">⚽ Football</div>
+          <div class="fc fc-4">🌿 Environment</div>
+          <div class="fc fc-5">🎭 Drama</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SEARCH + FILTER BAR
+  ══════════════════════════════════════ -->
+  <section class="filter-section" id="clubs">
+    <div class="filter-inner">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 20 20" fill="none" width="16" height="16">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input type="text" class="search-input" id="search-input"
+               placeholder="Search clubs..."
+               oninput="filterClubs()"/>
+      </div>
+      <div class="filter-tags" id="filter-tags">
+        <button class="ftag ftag-active" onclick="setFilter('all', this)">All</button>
+        <button class="ftag" onclick="setFilter('technology', this)">🖥 Technology</button>
+        <button class="ftag" onclick="setFilter('sports', this)">⚽ Sports</button>
+        <button class="ftag" onclick="setFilter('arts', this)">🎨 Arts</button>
+        <button class="ftag" onclick="setFilter('business', this)">💼 Business</button>
+        <button class="ftag" onclick="setFilter('environment', this)">🌿 Environment</button>
+        <button class="ftag" onclick="setFilter('leadership', this)">🏆 Leadership</button>
+        <button class="ftag" onclick="setFilter('media', this)">📰 Media</button>
+      </div>
+    </div>
+    <p class="results-label" id="results-label">Showing all 12 clubs</p>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CLUBS GRID
+  ══════════════════════════════════════ -->
+  <section class="clubs-section">
+    <div class="clubs-grid" id="clubs-grid">
+
+      <!-- CARD: Coding Club -->
+      <div class="club-card" data-category="technology" data-id="1">
+        <div class="card-top" style="background:linear-gradient(135deg,#6C63FF,#4ECDC4)">
+          <span class="card-emoji">💻</span>
+          <span class="card-cat-badge">Technology</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Coding Club</h3>
+          <p class="card-desc">Learn programming, build real projects, and compete in hackathons. We cover Python, JavaScript, web apps, and more — welcoming all skill levels.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="1">248 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Tuesday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div>
+              <span class="progress-label">82% capacity</span>
+            </div>
+            <button class="join-btn" data-id="1" data-name="Coding Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Business Club -->
+      <div class="club-card" data-category="business" data-id="2">
+        <div class="card-top" style="background:linear-gradient(135deg,#F7971E,#FFD200)">
+          <span class="card-emoji">💼</span>
+          <span class="card-cat-badge">Business</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Business Club</h3>
+          <p class="card-desc">Develop entrepreneurship skills, pitch business ideas, and connect with industry mentors. Host annual startup fairs and business plan competitions.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="2">192 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Monday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:64%"></div></div>
+              <span class="progress-label">64% capacity</span>
+            </div>
+            <button class="join-btn" data-id="2" data-name="Business Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Drama Club -->
+      <div class="club-card" data-category="arts" data-id="3">
+        <div class="card-top" style="background:linear-gradient(135deg,#9333EA,#E11D48)">
+          <span class="card-emoji">🎭</span>
+          <span class="card-cat-badge">Arts</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Drama Club</h3>
+          <p class="card-desc">Perform on stage, direct plays, and explore storytelling through theatre. We stage two major productions per year and welcome all performing arts enthusiasts.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="3">115 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Wed & Friday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:58%"></div></div>
+              <span class="progress-label">58% capacity</span>
+            </div>
+            <button class="join-btn" data-id="3" data-name="Drama Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Debate Club -->
+      <div class="club-card" data-category="leadership" data-id="4">
+        <div class="card-top" style="background:linear-gradient(135deg,#0F2027,#2C5364)">
+          <span class="card-emoji">🎤</span>
+          <span class="card-cat-badge">Leadership</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Debate Club</h3>
+          <p class="card-desc">Sharpen your critical thinking, public speaking, and argumentation skills. We compete in inter-university debate championships and host open forums.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="4">87 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Thursday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:44%"></div></div>
+              <span class="progress-label">44% capacity</span>
+            </div>
+            <button class="join-btn" data-id="4" data-name="Debate Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Journalism Club -->
+      <div class="club-card" data-category="media" data-id="5">
+        <div class="card-top" style="background:linear-gradient(135deg,#11998E,#38EF7D)">
+          <span class="card-emoji">📰</span>
+          <span class="card-cat-badge">Media</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Journalism Club</h3>
+          <p class="card-desc">Write, report, and broadcast. We run the university newspaper, podcast, and online news portal — giving students a real platform to tell impactful stories.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="5">103 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Tuesday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:52%"></div></div>
+              <span class="progress-label">52% capacity</span>
+            </div>
+            <button class="join-btn" data-id="5" data-name="Journalism Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Environmental Club -->
+      <div class="club-card" data-category="environment" data-id="6">
+        <div class="card-top" style="background:linear-gradient(135deg,#134E5E,#71B280)">
+          <span class="card-emoji">🌿</span>
+          <span class="card-cat-badge">Environment</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Environmental Club</h3>
+          <p class="card-desc">Champion sustainability on campus. We organise clean-up drives, tree-planting events, and awareness campaigns to protect our environment for future generations.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="6">176 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Saturday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+              <span class="progress-label">70% capacity</span>
+            </div>
+            <button class="join-btn" data-id="6" data-name="Environmental Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Football Club -->
+      <div class="club-card" data-category="sports" data-id="7">
+        <div class="card-top" style="background:linear-gradient(135deg,#1FA2FF,#12D8FA)">
+          <span class="card-emoji">⚽</span>
+          <span class="card-cat-badge">Sports</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Football Club</h3>
+          <p class="card-desc">Train, compete, and represent our university in regional football leagues. Open to all skill levels — from casual kickabouts to serious inter-university competition.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="7">284 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Mon, Wed, Fri</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+              <span class="progress-label almost-full">95% — Almost Full!</span>
+            </div>
+            <button class="join-btn" data-id="7" data-name="Football Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Basketball Club -->
+      <div class="club-card" data-category="sports" data-id="8">
+        <div class="card-top" style="background:linear-gradient(135deg,#FF512F,#F09819)">
+          <span class="card-emoji">🏀</span>
+          <span class="card-cat-badge">Sports</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Basketball Club</h3>
+          <p class="card-desc">Play, train, and grow as a basketball player. We run weekly training sessions, friendly matches, and enter university basketball competitions each semester.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="8">134 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Tue & Saturday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+              <span class="progress-label">67% capacity</span>
+            </div>
+            <button class="join-btn" data-id="8" data-name="Basketball Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: ICT Club -->
+      <div class="club-card" data-category="technology" data-id="9">
+        <div class="card-top" style="background:linear-gradient(135deg,#0575E6,#021B79)">
+          <span class="card-emoji">🖥️</span>
+          <span class="card-cat-badge">Technology</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">ICT Club</h3>
+          <p class="card-desc">Explore the broad world of information and communication technology. Workshops cover networking, hardware, software systems, and digital literacy for all students.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="9">211 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Wednesday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+              <span class="progress-label">70% capacity</span>
+            </div>
+            <button class="join-btn" data-id="9" data-name="ICT Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Cybersecurity Club -->
+      <div class="club-card" data-category="technology" data-id="10">
+        <div class="card-top" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)">
+          <span class="card-emoji">🔐</span>
+          <span class="card-cat-badge">Technology</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cybersecurity Club</h3>
+          <p class="card-desc">Learn ethical hacking, digital forensics, and network defence. We participate in national Capture-The-Flag competitions and prepare students for cybersecurity careers.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="10">98 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Friday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:49%"></div></div>
+              <span class="progress-label">49% capacity</span>
+            </div>
+            <button class="join-btn" data-id="10" data-name="Cybersecurity Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Web Development Club -->
+      <div class="club-card" data-category="technology" data-id="11">
+        <div class="card-top" style="background:linear-gradient(135deg,#f953c6,#b91d73)">
+          <span class="card-emoji">🌐</span>
+          <span class="card-cat-badge">Technology</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Web Development Club</h3>
+          <p class="card-desc">Build websites and web applications from scratch. Covering HTML, CSS, JavaScript, React, and backend frameworks — with real client projects and portfolio building.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="11">163 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Mon & Thursday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+              <span class="progress-label">65% capacity</span>
+            </div>
+            <button class="join-btn" data-id="11" data-name="Web Development Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Leadership Club -->
+      <div class="club-card" data-category="leadership" data-id="12">
+        <div class="card-top" style="background:linear-gradient(135deg,#B24592,#F15F79)">
+          <span class="card-emoji">🏆</span>
+          <span class="card-cat-badge">Leadership</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Leadership Club</h3>
+          <p class="card-desc">Develop the mindset and skills of tomorrow's leaders through workshops, mentorship, and community projects. Empowering students to lead change on campus and beyond.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="12">142 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Wednesday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:57%"></div></div>
+              <span class="progress-label">57% capacity</span>
+            </div>
+            <button class="join-btn" data-id="12" data-name="Leadership Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: Photography Club -->
+      <div class="club-card" data-category="arts" data-id="13">
+        <div class="card-top" style="background:linear-gradient(135deg,#373B44,#4286f4)">
+          <span class="card-emoji">📸</span>
+          <span class="card-cat-badge">Arts</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Photography Club</h3>
+          <p class="card-desc">Capture the world through your lens. Learn composition, lighting, photo editing, and storytelling. We exhibit annually and cover major university events professionally.</p>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM2 14a6 6 0 0112 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="member-count" data-id="13">139 members</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Every Sunday</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" style="width:56%"></div></div>
+              <span class="progress-label">56% capacity</span>
+            </div>
+            <button class="join-btn" data-id="13" data-name="Photography Club" onclick="handleJoin(this)">
+              <span>Join Club</span>
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /clubs-grid -->
+
+    <!-- Empty state -->
+    <div class="no-results" id="no-results" style="display:none">
+      <span>🔍</span>
+      <h3>No clubs found</h3>
+      <p>Try a different search term or category filter.</p>
+      <button class="btn-primary" onclick="clearFilters()">Clear Filters</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════════════ -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-tag">About the Portal</div>
+        <h2 class="about-title">Built for students,<br/><span class="grad-text">by students.</span></h2>
+        <p class="about-desc">The UniClubs portal is your one-stop destination for discovering and joining the societies that shape campus life. Whether you are passionate about technology, arts, sports, or social impact — there is a place for you here.</p>
+        <div class="about-features">
+          <div class="af-item"><span class="af-dot"></span>Instant club registration</div>
+          <div class="af-item"><span class="af-dot"></span>Real-time member counts</div>
+          <div class="af-item"><span class="af-dot"></span>Category-based browsing</div>
+          <div class="af-item"><span class="af-dot"></span>Meeting schedule at a glance</div>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="astat-card">
+          <span class="astat-icon">🏛️</span>
+          <span class="astat-num">13</span>
+          <span class="astat-lbl">Active Clubs</span>
+        </div>
+        <div class="astat-card">
+          <span class="astat-icon">👥</span>
+          <span class="astat-num" id="about-member-count">1,847</span>
+          <span class="astat-lbl">Registered Members</span>
+        </div>
+        <div class="astat-card">
+          <span class="astat-icon">📅</span>
+          <span class="astat-num">40+</span>
+          <span class="astat-lbl">Events per Year</span>
+        </div>
+        <div class="astat-card">
+          <span class="astat-icon">🏆</span>
+          <span class="astat-num">12</span>
+          <span class="astat-lbl">Awards Won</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">🎓</span>
+        <span class="footer-name">UniClubs Portal</span>
+      </div>
+      <p class="footer-copy">© 2025 University Clubs & Societies. All rights reserved.</p>
+      <p class="footer-tagline">Empowering students to connect, grow, and lead.</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       REGISTER MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal" id="register-modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="modal-title">Join a Club</h2>
+        <p class="modal-sub" id="modal-sub">Fill in your details to register</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <form class="modal-form" id="register-form" onsubmit="submitForm(event)">
+      <div class="mf-group">
+        <label>Full Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. Shanelle Kemuma" required/>
+      </div>
+      <div class="mf-group">
+        <label>Student ID *</label>
+        <input type="text" id="f-id" placeholder="e.g. 2200123" required/>
+      </div>
+      <div class="mf-group">
+        <label>Email Address *</label>
+        <input type="email" id="f-email" placeholder="you@university.ac.ug" required/>
+      </div>
+      <div class="mf-group">
+        <label>Phone Number</label>
+        <input type="tel" id="f-phone" placeholder="+256 700 000 000"/>
+      </div>
+      <div class="mf-group">
+        <label>Select Club *</label>
+        <select id="f-club" required>
+          <option value="" disabled selected>— Choose a club —</option>
+          <option>Coding Club</option>
+          <option>Business Club</option>
+          <option>Drama Club</option>
+          <option>Debate Club</option>
+          <option>Journalism Club</option>
+          <option>Environmental Club</option>
+          <option>Football Club</option>
+          <option>Basketball Club</option>
+          <option>ICT Club</option>
+          <option>Cybersecurity Club</option>
+          <option>Web Development Club</option>
+          <option>Leadership Club</option>
+          <option>Photography Club</option>
+        </select>
+      </div>
+      <div class="mf-group">
+        <label>Year of Study *</label>
+        <select id="f-year" required>
+          <option value="" disabled selected>— Select year —</option>
+          <option>Year 1</option>
+          <option>Year 2</option>
+          <option>Year 3</option>
+          <option>Year 4</option>
+          <option>Postgraduate</option>
+        </select>
+      </div>
+      <div class="mf-group mf-full">
+        <label>Why do you want to join? (optional)</label>
+        <textarea id="f-reason" rows="3" placeholder="Tell us what motivates you..."></textarea>
+      </div>
+      <div class="mf-group mf-full">
+        <label class="mf-check">
+          <input type="checkbox" required/>
+          <span>I agree to abide by the club's code of conduct and university guidelines.</span>
+        </label>
+      </div>
+      <button type="submit" class="btn-submit">
+        <span>Complete Registration</span>
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SUCCESS TOAST
+  ══════════════════════════════════════ -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <div>
+      <strong id="toast-title">Successfully Registered!</strong>
+      <p id="toast-msg">You have joined the club.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
